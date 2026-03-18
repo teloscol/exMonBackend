@@ -1,16 +1,16 @@
 # LedSol Backend Server
 
-LED 조명 제어 및 모니터링을 위한 백엔드 서버입니다.
+LedSol 온도 조절 인두기 설정 및 모니터링을 위한 백엔드 서버입니다.
 웹 브라우저에서 실시간 디바이스 제어, 데이터 수집, 알림 기능을 제공합니다.
 
 ---
 
 ## 시스템 요구사항
 
-| 항목 | 내용 |
-|------|------|
-| **OS** | Windows 10 / 11 (x64) |
-| **권한** | 관리자 권한 (설치 시) |
+| 항목               | 내용                                        |
+| ------------------ | ------------------------------------------- |
+| **OS**       | Windows 10 / 11 (x64)                       |
+| **권한**     | 관리자 권한 (설치 시)                       |
 | **네트워크** | 설정 포트 인바운드 허용 (설치 시 자동 등록) |
 
 ---
@@ -30,14 +30,15 @@ LED 조명 제어 및 모니터링을 위한 백엔드 서버입니다.
 설치 중 아래 항목을 설정합니다.
 
 **서버 설정**
+
 - **포트 번호**: 웹 UI 및 API 접속 포트 (기본값: `8080`)
 
 **실행 방식 선택**
 
-| 방식 | 설명 |
-|------|------|
-| **콘솔 실행** | `start.bat` 더블클릭으로 수동 실행. 콘솔 창을 닫으면 서버 종료 |
-| **서비스 실행** | Windows 부팅 시 자동 시작. `nssm.exe` 동봉 시 자동 등록 |
+| 방식                  | 설명                                                             |
+| --------------------- | ---------------------------------------------------------------- |
+| **콘솔 실행**   | `start.bat` 더블클릭으로 수동 실행. 콘솔 창을 닫으면 서버 종료 |
+| **서비스 실행** | Windows 부팅 시 자동 시작.`nssm.exe` 동봉 시 자동 등록         |
 
 ### 4. 설치 경로
 
@@ -45,11 +46,18 @@ LED 조명 제어 및 모니터링을 위한 백엔드 서버입니다.
 C:\Program Files\exso\LedSol\
 ├── ledsol_x64.exe       # 서버 실행 파일
 ├── start.bat            # 서버 시작
+├── start_no_web.bat     # API만 실행 (웹 UI 제외)
+├── start_auth.bat       # 인증 활성화 실행
 ├── stop.bat             # 서버 중지 (서비스 모드)
-├── acsdk\               # SDK 플러그인
+├── exsdk\               # SDK 플러그인
 ├── static\              # 웹 UI
-├── data\                # DB 파일 (자동 생성)
+├── ai-bridge\           # AI 연동 브릿지
+├── data\                # DB 파일 (첫 실행 시 자동 생성)
+│   ├── ledsol_data.db
+│   ├── ledsol_auth.db
+│   └── ledsol_recipe.db
 ├── projects\            # 프로젝트 데이터
+├── system\              # 시스템 DLL
 └── logs\                # 로그 파일
 ```
 
@@ -58,6 +66,7 @@ C:\Program Files\exso\LedSol\
 ## 서버 시작
 
 **콘솔 모드**
+
 ```
 시작 메뉴 → LedSol → "LedSol 서버 시작"
 또는
@@ -65,6 +74,7 @@ C:\Program Files\exso\LedSol\start.bat 더블클릭
 ```
 
 **서비스 모드**
+
 ```
 시작 메뉴 → LedSol → "서비스 시작"
 또는
@@ -105,7 +115,15 @@ http://localhost:8080
 
 ## 버전 이력
 
+### v1.4.0 (2026-03-19)
+
+- DB 파일 첫 실행 시 자동 생성 (설치 시 template DB 제거)
+- `ledsol_recipe.db` 경로를 `data/` 폴더로 통일 (`--recipe-db-path` 인자 추가)
+- AI 브릿지 연동 추가 (`ai-bridge\`)
+- 인증 모드 배치 파일 추가 (`start_auth.bat`, `start_auth_no_web.bat`)
+
 ### v1.0.0 (2026-03-08)
+
 - 최초 릴리즈
 - SQLite 기반 데이터 저장
 - 콘솔 / Windows 서비스 실행 방식 선택
@@ -116,4 +134,4 @@ http://localhost:8080
 
 ## 라이선스
 
-Copyright © 2026 Autonics Co., Ltd. All rights reserved.
+Copyright © 2026 Exso Co., Ltd. All rights reserved.
